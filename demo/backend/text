@@ -1,0 +1,28 @@
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    login VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(50) NOT NULL,
+    fullname VARCHAR(50) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    email VARCHAR(30) UNIQUE NOT NULL
+);
+
+CREATE TABLE requests (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER REFERENCES users(id),
+    course_name VARCHAR(100) NOT NULL,
+    start_date DATE NOT NULL,
+    method VARCHAR(50) NOT NULL,
+    status VARCHAR(50) DEFAULT 'Новая'
+);
+
+CREATE TABLE reviews (
+    id SERIAL PRIMARY KEY,
+    request_id INTEGER REFERENCES requests(id),
+    user_id INTEGER REFERENCES users(id),
+    review_text TEXT
+);
+
+Логин: Admin26
+
+Пароль: Demo20
